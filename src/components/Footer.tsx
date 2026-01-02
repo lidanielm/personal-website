@@ -4,7 +4,9 @@ import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 export default function Footer() {
 	return (
 		<div className="mb-10 text-gray-600">
-			<h2 className="text-2xl self-start text-gray-800">Contact Me</h2>
+			<h2 className="text-3xl self-start text-gray-800 font-semibold">
+				Contact Me
+			</h2>
 			<div className="mx-6 my-2 flex items-center gap-2">
 				<span className="inline-flex w-4 justify-center">
 					<FontAwesomeIcon

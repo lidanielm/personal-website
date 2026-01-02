@@ -1,64 +1,136 @@
 import React from "react";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 
-const topics = ["All", "CS", "Misc"];
+type BlogTopic = "CS" | "Misc";
 
-const posts = [
-	{ id: "post-1", title: "My First Post", date: "2024-01-01", topic: "Misc" },
-	{ id: "post-2", title: "Another Post", date: "2024-01-02", topic: "CS" },
+type BlogPostMeta = {
+	id: string;
+	title: string;
+	date: string; // YYYY-MM-DD
+	topic: BlogTopic;
+	excerpt: string;
+};
+
+const posts: BlogPostMeta[] = [
+	{
+		id: "post-1",
+		title: "what!?!?",
+		date: "2026-01-01",
+		topic: "Misc",
+		excerpt: "New year, new me!",
+	},
 ];
 
-export default function Blog() {
-	const [selectedTopic, setSelectedTopic] = React.useState("All");
-	const [filteredPosts, setFilteredPosts] = React.useState(posts);
+function formatDate(isoDate: string) {
+	const d = new Date(`${isoDate}T00:00:00`);
+	return d.toLocaleDateString(undefined, {
+		year: "numeric",
+		month: "short",
+		day: "2-digit",
+	});
+}
 
+export default function Blog() {
 	useEffect(() => {
-		if (selectedTopic === "All") {
-			setFilteredPosts(posts);
-		} else {
-			setFilteredPosts(
-				posts.filter((post) => post.topic === selectedTopic),
+		document.title = "Blog | Daniel Li";
+	}, []);
+
+	const topics = useMemo(() => {
+		const unique = Array.from(new Set(posts.map((p) => p.topic))).sort();
+		return ["All", ...unique] as Array<"All" | BlogTopic>;
+	}, []);
+
+	const [selectedTopic, setSelectedTopic] = React.useState<"All" | BlogTopic>(
+		"All"
+	);
+	const [query, setQuery] = React.useState("");
+
+	const filteredPosts = useMemo(() => {
+		const q = query.trim().toLowerCase();
+		return posts
+			.filter((post) =>
+				selectedTopic === "All" ? true : post.topic === selectedTopic
+			)
+			.filter((post) =>
+				q.length === 0 ? true : post.title.toLowerCase().includes(q)
+			)
+			.slice()
+			.sort((a: BlogPostMeta, b: BlogPostMeta) =>
+				b.date.localeCompare(a.date)
 			);
-		}
-	}, [selectedTopic]);
+	}, [query, selectedTopic]);
 
 	return (
-		<div className="w-1/2 mx-auto flex flex-col justify-center items-center">
-			<h2>Blog</h2>
-			<div className="mb-5">
-				{topics.map((topic) => (
-					<button
-						key={topic}
-						onClick={() => setSelectedTopic(topic)}
-						className={`border-0 rounded px-1.5 py-1.5 mr-1.5 mb-1.5 text-base w-[60px] h-10 transition-all duration-200 ease-in-out ${
-							topic === selectedTopic
-								? "text-white bg-[#0e58a1] hover:bg-[#3d87d1]"
-								: "text-black bg-[#d9d9d9] hover:bg-[#cccccc]"
-						} cursor-pointer`}
-					>
-						{topic}
-					</button>
-				))}
+		<section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
+			<header className="text-left">
+				<h1 className="text-3xl font-bold text-slate-900">Blog</h1>
+				<p className="mt-2 max-w-2xl text-sm text-slate-600">
+					Notes on things I’m building and learning.
+				</p>
+			</header>
+
+			<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<div className="flex flex-wrap gap-2">
+					{topics.map((topic) => {
+						const isActive = topic === selectedTopic;
+						return (
+							<button
+								key={topic}
+								onClick={() => setSelectedTopic(topic)}
+								className={`rounded-full px-3 py-1 text-sm font-semibold transition ${
+									isActive
+										? "bg-slate-900 text-white hover:bg-slate-800"
+										: "bg-slate-100 text-slate-700 hover:bg-slate-200"
+								}`}>
+								{topic}
+							</button>
+						);
+					})}
+				</div>
+
+				<input
+					value={query}
+					onChange={(e) => setQuery(e.target.value)}
+					placeholder="Search posts…"
+					className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm outline-none transition focus:border-slate-300 sm:w-64"
+				/>
 			</div>
-			<div>
-				{filteredPosts.map((post) => (
-					<div
-						key={post.id}
-						className="border border-black/10 rounded shadow-[2px_2px_rgba(0,0,0,0.1)] list-none mr-10 mb-4 no-underline p-2.5 overflow-hidden transition-[height] duration-300"
-					>
+
+			{filteredPosts.length === 0 ? (
+				<div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
+					No posts match your filters yet.
+				</div>
+			) : (
+				<div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+					{filteredPosts.map((post) => (
 						<Link
+							key={post.id}
 							to={`/blog/${post.id}`}
-							className="text-[#0e58a1] no-underline inline-block relative"
-						>
-							{post.title}
+							className="group flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+							<div className="flex items-center justify-between gap-3">
+								<span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+									{post.topic}
+								</span>
+								<span className="text-xs text-slate-500">
+									{formatDate(post.date)}
+								</span>
+							</div>
+
+							<h2 className="text-lg font-semibold text-slate-900 group-hover:underline group-hover:underline-offset-4">
+								{post.title}
+							</h2>
+							<p className="text-sm text-slate-600">
+								{post.excerpt}
+							</p>
+
+							<div className="mt-auto text-sm font-semibold text-slate-900">
+								Read post <span aria-hidden="true">→</span>
+							</div>
 						</Link>
-						<p className="text-[#4a4a4a] text-sm mt-1.5 mb-0">
-							{post.date} - {post.topic}
-						</p>
-					</div>
-				))}
-			</div>
-		</div>
+					))}
+				</div>
+			)}
+		</section>
 	);
 }

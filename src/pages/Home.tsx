@@ -1,10 +1,15 @@
 import Footer from "../components/Footer";
+import { useEffect } from "react";
 
 export default function Home() {
+	useEffect(() => {
+		document.title = "Home | Daniel Li";
+	}, []);
+
 	return (
 		<div className="w-1/2 mx-auto">
 			<div className="items-start mb-10">
-				<h2 className="text-2xl self-start">About Me</h2>
+				<h2 className="text-3xl self-start font-semibold">About Me</h2>
 				<p className="text-gray-800 text-base mx-6 mt-2 mb-1.5">
 					I&apos;m a software engineer and computer science student at
 					the University of Pennsylvania. Previously, I&apos;ve worked

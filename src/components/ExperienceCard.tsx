@@ -18,7 +18,7 @@ export default function ExperienceCard({
 	logo,
 }: ExperienceCardProps) {
 	return (
-		<div className="grid grid-cols-[5rem_1fr_auto] grid-rows-[auto_auto] items-start gap-x-6 w-full rounded-lg shadow-md p-4 border border-gray-200">
+		<div className="bg-gray-50 grid grid-cols-[5rem_1fr_auto] grid-rows-[auto_auto] items-start gap-x-6 w-full rounded-lg shadow-md p-4 border border-gray-200 transition duration-300 ease-in-out hover:translate-x-5">
 			<div className="w-20 h-20 flex items-start justify-start overflow-hidden row-span-2">
 				{logo}
 			</div>
@@ -28,13 +28,13 @@ export default function ExperienceCard({
 					{company}
 				</span>
 			</div>
-			<div className="flex flex-col items-end min-w-[120px]">
+			<div className="flex flex-col items-end">
 				<span className="text-sm text-gray-500 whitespace-nowrap">
 					{startDate} - {endDate}
 				</span>
 			</div>
 			{description && (
-				<p className="text-sm text-gray-700 break-words col-start-2 col-span-2">
+				<p className="text-sm text-gray-700 break-words whitespace-pre-line col-start-2 col-span-2">
 					{description}
 				</p>
 			)}

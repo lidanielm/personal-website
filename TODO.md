@@ -1,7 +1,12 @@
+### General
+
+-   [ ] Top navbar appears upon scrolling past
+-   [ ] mobile-friendly
+
 ### Experience
 
--   [ ] add description for research position
--   [ ] add education cards
+-   [x] add description for research position
+-   [x] add education cards
 
 ### Blog
 
@@ -10,5 +15,5 @@
 
 ### Portfolio
 
--   [ ] compile list of projects
--   [ ] project card
+-   [x] compile list of projects
+-   [x] project card
