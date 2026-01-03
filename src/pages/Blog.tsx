@@ -62,7 +62,7 @@ export default function Blog() {
 	}, [query, selectedTopic]);
 
 	return (
-		<section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
+		<section className="w-1/2 mx-auto flex flex-col gap-6 pb-6">
 			<header className="text-left">
 				<h1 className="text-3xl font-bold text-slate-900">Blog</h1>
 				<p className="mt-2 max-w-2xl text-sm text-slate-600">

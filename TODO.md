@@ -2,6 +2,8 @@
 
 -   [ ] Top navbar appears upon scrolling past
 -   [ ] mobile-friendly
+-   [ ] update resume link
+-   [ ] update logo
 
 ### Experience
 
@@ -10,8 +12,8 @@
 
 ### Blog
 
--   [ ] format blog page + remove blog posts
--   [ ] add first blog post
+-   [x] format blog page + remove blog posts
+-   [x] add first blog post
 
 ### Portfolio
 
